@@ -17,8 +17,12 @@ close_tab       = "prefix+k"  # emacs の C-x k (kill-buffer)
 last_pane                = "prefix+tab"
 open_notification_target = "prefix+shift+o"  # prefix+o を cycle_pane_next へ明け渡す
 
-# navigate モード (prefix+g) 内の移動キーは herdr 0.7.4 では設定しても効かないため
-# 既定の hjkl のまま使う
+# navigate モード内のペイン移動も focus_pane_* と同じemacsキーに揃える
+# ワークスペースの上下 (navigate_workspace_*) は ctrl+n / ctrl+p とぶつかるので既定の矢印キーのまま
+navigate_pane_left  = "ctrl+b"
+navigate_pane_down  = "ctrl+n"
+navigate_pane_up    = "ctrl+p"
+navigate_pane_right = "ctrl+f"
 
 [[keys.command]]
 key = "prefix+s"
@@ -46,7 +50,7 @@ description = "agents preview"
 # 打ち込みたいときに使う。用途が違うので両方置いておく。
 #
 # prefix が ctrl+t なので ctrl+t t の連打で押せる。tile の t。
-# prefix+g は herdr 既定の goto (navigate モード) なので使えない。
+# prefix+g は herdr 既定の goto (セッションを選ぶ画面) なので使えない。
 [[keys.command]]
 key = "prefix+t"
 type = "plugin_action"
