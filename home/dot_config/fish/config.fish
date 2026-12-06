@@ -29,11 +29,11 @@
 # set -g theme_display_cmd_duration no
 
 if test -d /home/linuxbrew/.linuxbrew
-  eval (/home/linuxbrew/.linuxbrew/bin shellenv)
+  /home/linuxbrew/.linuxbrew/bin/brew shellenv fish | source
 end
 
 if test -d /opt/homebrew
-  eval (/opt/homebrew/bin/brew shellenv)
+  /opt/homebrew/bin/brew shellenv fish | source
 end
 
 if type -q starship
@@ -64,6 +64,10 @@ if type -q mise
   end
 end
 
+if type -q git-wt
+  git wt --init fish | source
+end
+
 if test -d $HOME/.cargo/bin
   set -g fish_user_paths $HOME/.cargo/bin $fish_user_paths
 end
@@ -78,5 +82,7 @@ if [ -f '~/google-cloud-sdk/path.fish.inc' ]; . '~/google-cloud-sdk/path.fish.in
 if type -q try.rb
   eval (env SHELL=(status fish-path) try.rb init ~/.local/share/try/tries | string collect)
 end
+
+abbr -a code-wt 'code (git-wt | fzf --header-lines=1 | awk "{if (\$1 == \"*\") print \$2; else print \$1}")'
 
 fish_add_path ~/.local/bin
