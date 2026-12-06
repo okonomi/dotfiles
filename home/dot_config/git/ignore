@@ -3,5 +3,9 @@
 mise.local.toml
 
 **/.claude/settings.local.json
+**/.claude/handoffs/
+**/.playwright-cli/
+
+**/.claude/.cc-writes/
 
 **/CLAUDE.local.md
