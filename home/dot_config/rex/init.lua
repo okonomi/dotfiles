@@ -40,6 +40,7 @@ rex.bind("ctrl+t>s", "pane.new_floating")
 rex.mode("resize", { exclusive = true })
 rex.bind("ctrl+t>r", "client.mode.enter", { name = "resize" })
 rex.bind("resize/enter", "client.mode.exit")
+rex.bind("resize/escape", "client.mode.exit")
 for key, direction in pairs({
   h = "left", j = "down", k = "up", l = "right",
   left = "left", down = "down", up = "up", right = "right",
