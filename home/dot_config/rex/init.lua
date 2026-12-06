@@ -1,3 +1,7 @@
+-- cmd+k clears the terminal; the session picker moves to shift+cmd+k
+rex.bind("cmd+k", "com.superlogical.terminal.clear")
+rex.bind("shift+cmd+k", "session.switch")
+
 -- tmux (~/.tmux.conf)
 rex.bind("ctrl+t>ctrl+t", "pane.send_key", { key = "ctrl+t" })
 rex.bind("ctrl+t>shift+'", "pane.split", { direction = "down" })
@@ -9,6 +13,9 @@ rex.bind("ctrl+t>ctrl+v", "pane.balance")
 rex.bind("ctrl+t>c", "client.tab.new")
 rex.bind("ctrl+t>n", "client.tab.next")
 rex.bind("ctrl+t>p", "client.tab.previous")
+for i = 1, 9 do
+  rex.bind("ctrl+t>" .. i, "client.tab.goto", { index = i })
+end
 rex.bind("ctrl+t>z", "pane.zoom")
 rex.bind("ctrl+t>x", "pane.close")
 rex.bind("ctrl+t>[", "pane.copy_mode.enter")
@@ -40,3 +47,6 @@ for key, direction in pairs({
 }) do
   rex.bind("resize/" .. key, "pane.resize", { direction = direction })
 end
+
+-- Alacritty (~/.config/alacritty/alacritty.toml): shift+Return sends ESC CR (alt+enter)
+rex.bind("shift+enter", "pane.send_key", { key = "alt+enter" })
