@@ -80,3 +80,4 @@ font-family = "UDEV Gothic 35NF"
 link-url = true
 
 keybind = global:ctrl+;=toggle_quick_terminal
+macos-option-as-alt = true
