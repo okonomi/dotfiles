@@ -74,3 +74,9 @@ end
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f '~/google-cloud-sdk/path.fish.inc' ]; . '~/google-cloud-sdk/path.fish.inc'; end
+
+if type -q try.rb
+  eval (env SHELL=(status fish-path) try.rb init ~/.local/share/try/tries | string collect)
+end
+
+fish_add_path ~/.local/bin
